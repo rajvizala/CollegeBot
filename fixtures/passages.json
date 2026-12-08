@@ -1,0 +1,22 @@
+[
+  {
+    "id": "registrar#audit",
+    "title": "Changing how a class is graded",
+    "text": "Students may switch from credit to audit through the fifth teaching day. The registrar must receive the change form by 4 p.m. campus time."
+  },
+  {
+    "id": "registrar#drop",
+    "title": "Dropping a course",
+    "text": "Students may drop a full-term course through the tenth teaching day without a transcript entry. Dropping a course removes the student from the class roster."
+  },
+  {
+    "id": "catalog#map-214",
+    "title": "MAP 214 | Mapping the night sky",
+    "text": "MAP 214 meets in Observatory Studio B. Students must complete MAP 110 before enrolling in MAP 214."
+  },
+  {
+    "id": "library#field-kits",
+    "title": "Borrowing a field kit",
+    "text": "The library lends star charts and red-light torches in a single field kit. Each kit is due at the service desk within 48 hours of checkout."
+  }
+]

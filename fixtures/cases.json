@@ -1,0 +1,56 @@
+[
+  {
+    "id": "audit-deadline",
+    "question": "I’m taking a class for credit. How late can I switch to auditing it?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "registrar#audit",
+        "quote": "Students may switch from credit to audit through the fifth teaching day. The registrar must receive the change form by 4 p.m. campus time."
+      }
+    ]
+  },
+  {
+    "id": "course-prerequisite",
+    "question": "What do I have to complete before I enroll in MAP 214?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "catalog#map-214",
+        "quote": "Students must complete MAP 110 before enrolling in MAP 214."
+      }
+    ]
+  },
+  {
+    "id": "class-and-kit",
+    "question": "Where does MAP 214 meet, and how long can I keep the library field kit?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "catalog#map-214",
+        "quote": "MAP 214 meets in Observatory Studio B."
+      },
+      {
+        "passage": "library#field-kits",
+        "quote": "Each kit is due at the service desk within 48 hours of checkout."
+      }
+    ]
+  },
+  {
+    "id": "drop-deadline",
+    "question": "When can I leave a full-term course without it appearing on my transcript?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "registrar#drop",
+        "quote": "Students may drop a full-term course through the tenth teaching day without a transcript entry."
+      }
+    ]
+  },
+  {
+    "id": "summer-refund",
+    "question": "How much tuition will I get back if I leave a summer class?",
+    "expected": "insufficient_evidence",
+    "citations": []
+  }
+]
