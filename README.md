@@ -2,18 +2,31 @@
 
 A university search project built around one question. Can a student check the source behind every answer?
 
-This is an independent reconstruction of an earlier CollegeBot project. The first milestone defines what a supported answer looks like and tests the sample data. Search, a web API and a user interface are planned. There is no live answering service yet.
+This is an independent reconstruction of an earlier CollegeBot project. The first milestone defines what a supported answer looks like and tests the sample data. The Flask app exposes a health endpoint. Search and a user interface are planned. There is no live answering service yet.
 
 ## Try the evidence check
 
-From the repository root, use Python 3.10 or newer. The checks run offline with the standard library.
+From the repository root, use Python 3.10 or newer to create a virtual environment and install the pinned dependencies. After installation, both checks run offline.
 
 ```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python check_fixtures.py
 python -m unittest discover -s tests -v
 ```
 
-The first command checks four fictional policy passages and five labeled questions. It exits with a nonzero status if a citation is missing, duplicated or inconsistent with the source text. The second command tests the checker, including deliberately broken examples.
+The fixture checker validates four fictional policy passages and five labeled questions. It exits with a nonzero status if a citation is missing, duplicated or inconsistent with the source text. The unit suite tests the fixture checker and the health endpoint.
+
+## Try the health endpoint
+
+Start the Flask development server from the repository root with the virtual environment active.
+
+```sh
+python -m flask --app collegebot run
+```
+
+From another terminal, run `curl -i http://127.0.0.1:5000/health`. Expect HTTP 200 and the JSON response `{"status":"ok"}`. The endpoint checks that the web process can respond. Stop the server with Ctrl+C.
 
 ## What a useful answer looks like
 
@@ -29,9 +42,8 @@ A question about a summer tuition refund has no supporting passage. The expected
 
 ## What comes next
 
-1. Add a reproducible Python environment, a small Flask health endpoint and continuous integration.
-2. Build an importer for permitted pages, preserving stable source identifiers and revisions.
-3. Compare keyword search, vector search and reranking against the same held-out questions.
-4. Return cited excerpts, measure latency under load and document failure cases before release.
+1. Build an importer for permitted pages, preserving stable source identifiers and revisions.
+2. Compare keyword search, vector search and reranking against the same held-out questions.
+3. Return cited excerpts, measure latency under load and document failure cases before release.
 
 Read the [scope, provenance and design decisions](docs/decisions.md) and the [evaluation protocol](docs/evaluation.md). Historical results from the earlier project are outside this reconstruction. No performance result has been measured here.
