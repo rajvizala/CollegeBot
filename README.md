@@ -42,7 +42,9 @@ A question about a summer tuition refund has no supporting passage. The expected
 
 ## What comes next
 
-1. Build an importer for permitted pages, preserving stable source identifiers and revisions.
+The [offline sample corpus](docs/corpus.md) can be imported with stable citation IDs and source revisions.
+
+1. Expand the synthetic evaluation questions and separate development from holdout cases.
 2. Compare keyword search, vector search and reranking against the same held-out questions.
 3. Return cited excerpts, measure latency under load and document failure cases before release.
 
