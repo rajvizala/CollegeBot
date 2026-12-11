@@ -16,7 +16,7 @@ python check_fixtures.py
 python -m unittest discover -s tests -v
 ```
 
-The fixture checker validates four fictional policy passages and five labeled questions. It exits with a nonzero status if a citation is missing, duplicated or inconsistent with the source text. The unit suite tests the fixture checker and the health endpoint.
+The fixture checker validates four fictional policy passages and five labeled questions. It exits with a nonzero status if a citation is missing, duplicated or inconsistent with the source text. The unit suite also checks the health endpoint, page importer and evaluation splits.
 
 ## Try the health endpoint
 
@@ -44,8 +44,9 @@ A question about a summer tuition refund has no supporting passage. The expected
 
 The [offline sample corpus](docs/corpus.md) can be imported with stable citation IDs and source revisions.
 
-1. Expand the synthetic evaluation questions and separate development from holdout cases.
-2. Compare keyword search, vector search and reranking against the same held-out questions.
-3. Return cited excerpts, measure latency under load and document failure cases before release.
+The [evaluation protocol](docs/evaluation.md) describes the development and holdout questions and their evidence labels.
 
-Read the [scope, provenance and design decisions](docs/decisions.md) and the [evaluation protocol](docs/evaluation.md). Historical results from the earlier project are outside this reconstruction. No performance result has been measured here.
+1. Compare keyword search, vector search and reranking against the same held-out questions.
+2. Return cited excerpts, measure latency under load and document failure cases before release.
+
+Read the [scope, provenance and design decisions](docs/decisions.md). Historical results from the earlier project are outside this reconstruction. No performance result has been measured here.

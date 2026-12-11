@@ -1,0 +1,58 @@
+[
+  {
+    "id": "public-evening-calendar",
+    "question": "Which Friday of the month can members of the public visit the observatory?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "observatory#open-evenings",
+        "quote": "The observatory opens to visitors on the first Friday of each teaching month."
+      }
+    ]
+  },
+  {
+    "id": "kit-contents",
+    "question": "Does a field kit come with both a sky map and a red flashlight?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "library#field-kits",
+        "quote": "The library lends star charts and red-light torches in a single field kit."
+      }
+    ]
+  },
+  {
+    "id": "drop-roster",
+    "question": "Will dropping a course take my name off the class list?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "registrar#drop",
+        "quote": "Dropping a course removes the student from the class roster."
+      }
+    ]
+  },
+  {
+    "id": "cancellation-notice",
+    "question": "Who tells visitors that bad weather has called off a public evening, and when?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "observatory#weather-closures",
+        "quote": "If the observatory cancels a public evening because of weather, the campus events desk emails registered visitors by 5 p.m."
+      }
+    ]
+  },
+  {
+    "id": "kit-renewal",
+    "question": "Can I renew my library field kit online?",
+    "expected": "insufficient_evidence",
+    "citations": []
+  },
+  {
+    "id": "audit-grade",
+    "question": "Does an audited course count toward my grade-point average?",
+    "expected": "insufficient_evidence",
+    "citations": []
+  }
+]

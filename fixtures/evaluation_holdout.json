@@ -1,0 +1,77 @@
+[
+  {
+    "id": "public-evening-booking",
+    "question": "Where do I book an observatory visit, and how late on the day can I do it?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "observatory#open-evenings",
+        "quote": "Visitors reserve free places through the campus events desk by noon on the day of the visit."
+      }
+    ]
+  },
+  {
+    "id": "cancellation-rebooking",
+    "question": "If the observatory cancels for weather, can I use the same reservation on another evening?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "observatory#weather-closures",
+        "quote": "Visitors must make a new reservation for a later evening."
+      }
+    ]
+  },
+  {
+    "id": "kit-return-location",
+    "question": "Where should I hand back the stargazing kit?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "library#field-kits",
+        "quote": "Each kit is due at the service desk within 48 hours of checkout."
+      }
+    ]
+  },
+  {
+    "id": "two-locations",
+    "question": "Where does MAP 214 meet, and which desk takes bookings for public observatory evenings?",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "catalog#map-214",
+        "quote": "MAP 214 meets in Observatory Studio B."
+      },
+      {
+        "passage": "observatory#open-evenings",
+        "quote": "Visitors reserve free places through the campus events desk by noon on the day of the visit."
+      }
+    ]
+  },
+  {
+    "id": "two-registration-cutoffs",
+    "question": "Compare the last teaching day to drop a full-term class without a transcript entry with the last teaching day to switch from credit to audit.",
+    "expected": "supported",
+    "citations": [
+      {
+        "passage": "registrar#drop",
+        "quote": "Students may drop a full-term course through the tenth teaching day without a transcript entry."
+      },
+      {
+        "passage": "registrar#audit",
+        "quote": "Students may switch from credit to audit through the fifth teaching day."
+      }
+    ]
+  },
+  {
+    "id": "observatory-access",
+    "question": "Is there a step-free entrance for public observatory evenings?",
+    "expected": "insufficient_evidence",
+    "citations": []
+  },
+  {
+    "id": "prerequisite-waiver",
+    "question": "Who can approve a waiver of the MAP 110 prerequisite for MAP 214?",
+    "expected": "insufficient_evidence",
+    "citations": []
+  }
+]

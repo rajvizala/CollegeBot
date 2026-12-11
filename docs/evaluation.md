@@ -1,16 +1,28 @@
 # Evaluation protocol
 
-This is a proposed experiment. The repository currently contains development examples and consistency checks. No retrieval measurements are available.
+The synthetic evaluation uses the six passages imported from [the offline page snapshots](../fixtures/pages.json). All questions and source text are original examples about fictional policies. The corpus is small and shared across splits. Results will measure behavior on these examples only.
 
-## Freeze the comparison
+## Question splits
 
-Use the fictional fixtures for debugging. Build a separate, permission-cleared corpus and question set before reporting results. Include exact course codes, paraphrases, competing deadlines, questions requiring multiple passages and questions with no support. Keep near-duplicates in the same split.
+| File | Role | Supported | Insufficient evidence |
+| --- | --- | ---: | ---: |
+| [Original cases](../fixtures/cases.json) | Smoke tests and development examples | 4 | 1 |
+| [Development](../fixtures/evaluation_development.json) | Debugging and selecting settings | 4 | 2 |
+| [Holdout](../fixtures/evaluation_holdout.json) | Final comparison after settings are frozen | 5 | 2 |
 
-Record the corpus revision, question IDs, source judgments and split manifest. Have a second reader review ambiguous judgments and document disagreements. Use development questions to select thresholds and settings. Freeze those choices before running the held-out split. If a result motivates tuning, report that change and use a fresh holdout for the next claim.
+The splits are by question. They share some source passages and policy topics, including questions that ask for different facts or combinations of facts. Keep paraphrases of the same question together. The holdout file is public, so preserve its role by avoiding it when tuning thresholds, tokenization or ranker settings. If holdout results inform a change, report that and use a fresh holdout for the next comparison.
+
+## Relevance labels
+
+- **Required evidence (1)** applies to every passage ID listed in a supported question's `citations`. Each citation includes an exact excerpt. With multiple listed IDs, the question needs evidence from all of them.
+- **No required evidence (0)** is the default for every unlisted passage for that question. A passage can share terms or supply background without answering a requested part. For example, the public-evening booking passage gives the reservation deadline and provides no evidence about step-free access.
+- **Insufficient evidence** is a question-level label. The corpus cannot support a complete answer, the citation list is empty, and the expected action is abstention. Exclude these questions from evidence recall and count them in the abstention metric.
+
+The unit suite checks known passage IDs, exact excerpts, expected outcomes, and duplicate IDs or normalized question text across the files. Relevance and near-duplicate judgments require human review. Record the evaluated commit, imported source revisions, question IDs and settings for each comparison. Have a second reader review ambiguous judgments and document disagreements.
 
 ## Compare the same inputs
 
-Run BM25 keyword search, a FAISS vector index and a hybrid ranker with reranking. Use the same passage boundaries, corpus revision and questions for all three. Record tokenizer, embedding and reranker versions, retrieval depths, fusion settings and random seeds where applicable. Save ranked passage IDs, scores, answer or abstention, citations and timings for each question.
+Run BM25 keyword search, vector search and a hybrid ranker with reranking. Use the same passage boundaries, corpus revision and questions for all three. Record tokenizer, embedding and reranker versions, retrieval depths, fusion settings and random seeds where applicable. Save ranked passage IDs, scores, answer or abstention, citations and timings for each question.
 
 ## Report the denominator
 
