@@ -3,11 +3,15 @@
 from collections import Counter
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from itertools import pairwise
 from math import fsum, log, log1p, sqrt
 import re
 
 from .corpus import Passage
 
+
+RRF_K = 60
+DEFAULT_CANDIDATE_DEPTH = 20
 
 _TOKEN = re.compile(r"[^\W_]+")
 
@@ -24,7 +28,7 @@ class SearchHit:
 
 
 class SearchIndex:
-    """Index titles and passage text for two deterministic retrieval methods."""
+    """Index titles and passage text for deterministic offline retrieval."""
 
     def __init__(self, passages: Iterable[Passage]):
         self._passages = tuple(passages)
@@ -76,6 +80,38 @@ class SearchIndex:
             return fsum(weight * document.get(term, 0.0) for term, weight in query_vector.items())
 
         return self._rank(score, limit)
+
+    def hybrid(
+        self,
+        query: str,
+        limit: int = 5,
+        *,
+        candidate_depth: int = DEFAULT_CANDIDATE_DEPTH,
+        rerank: bool = False,
+    ) -> tuple[SearchHit, ...]:
+        """Fuse both rankings, optionally preferring adjacent query token matches."""
+        if limit < 0:
+            raise ValueError("limit must be nonnegative")
+        if candidate_depth < 1:
+            raise ValueError("candidate_depth must be positive")
+        if limit == 0:
+            return ()
+
+        scores: dict[Passage, float] = {}
+        for ranker in (self.bm25, self.vector):
+            for rank, hit in enumerate(ranker(query, limit=candidate_depth), start=1):
+                passage = hit.passage
+                scores[passage] = scores.get(passage, 0.0) + 1 / (RRF_K + rank)
+
+        if rerank:
+            query_pairs = set(pairwise(tokenize(query)))
+            for passage in scores:
+                title_pairs = set(pairwise(tokenize(passage.title)))
+                body_pairs = set(pairwise(tokenize(passage.text)))
+                scores[passage] += len(query_pairs & (title_pairs | body_pairs))
+
+        ranked = sorted(scores, key=lambda passage: (-scores[passage], passage.id))
+        return tuple(SearchHit(passage, scores[passage]) for passage in ranked[:limit])
 
     def _unit_vector(self, counts: Counter[str]) -> dict[str, float]:
         weights = {

@@ -26,4 +26,4 @@ for rank in (index.bm25, index.vector):
 PY
 ```
 
-These rankers scan the in-memory corpus. The unit tests cover ranking behavior and determinism. Comparative evaluation is a separate step.
+These rankers scan the in-memory corpus. The unit tests cover ranking behavior and determinism. See the [reproducible comparison](evaluation.md#compare-the-same-inputs) for fusion, optional reranking and split results.

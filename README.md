@@ -47,7 +47,8 @@ The [offline sample corpus](docs/corpus.md) can be imported with stable citation
 The [evaluation protocol](docs/evaluation.md) describes the development and holdout questions and their evidence labels.
 The [offline retrieval baselines](docs/retrieval.md) provide BM25 and sparse TF-IDF search over those passages.
 
-1. Compare keyword search, vector search and reranking against the same held-out questions.
-2. Return cited excerpts, measure latency under load and document failure cases before release.
+The [retrieval comparison](docs/evaluation.md#compare-the-same-inputs) reports results for both baselines, rank fusion and optional reranking.
 
-Read the [scope, provenance and design decisions](docs/decisions.md). Historical results from the earlier project are outside this reconstruction. No performance result has been measured here.
+Next steps are to return cited excerpts, measure latency and document failure cases before release.
+
+Read the [scope, provenance and design decisions](docs/decisions.md). Historical results from the earlier project are outside this reconstruction. The reported retrieval results apply to the synthetic corpus.

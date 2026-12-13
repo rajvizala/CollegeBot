@@ -22,7 +22,23 @@ The unit suite checks known passage IDs, exact excerpts, expected outcomes, and 
 
 ## Compare the same inputs
 
-Run BM25 keyword search, vector search and a hybrid ranker with reranking. Use the same passage boundaries, corpus revision and questions for all three. Record tokenizer, embedding and reranker versions, retrieval depths, fusion settings and random seeds where applicable. Save ranked passage IDs, scores, answer or abstention, citations and timings for each question.
+Run the comparison from the repository root after installing the pinned dependencies. The JSON records the question-file hash, source revisions, settings, per-question ranked IDs and scores, and aggregate evidence recall. Record the checked-out commit alongside the output.
+
+```sh
+python -m scripts.compare_retrieval --split development
+python -m scripts.compare_retrieval --split holdout
+```
+
+All four configurations use the same imported passages. Reciprocal rank fusion sums `1 / (60 + rank)` across the top 20 positive hits per ranker, using one-based ranks. Optional reranking adds one point for each distinct adjacent query token pair found in a candidate's title or body. This prioritizes pair overlap and uses fusion scores to order candidates with the same overlap count. Exact score ties use citation ID. No randomness or external model is involved.
+
+| Method | Development recall@3 | Development complete | Holdout recall@3 | Holdout complete |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 | 100% | 4/4 | 90% | 4/5 |
+| Sparse TF-IDF | 100% | 4/4 | 100% | 5/5 |
+| Hybrid | 100% | 4/4 | 90% | 4/5 |
+| Hybrid with reranking | 100% | 4/4 | 90% | 4/5 |
+
+For `two-locations`, BM25 and both hybrid configurations found the course location but missed the public-booking passage in the first three results. Sparse TF-IDF found both passages. Each split also has two insufficient-evidence questions, which are excluded from recall. These runs measure retrieval on a small synthetic corpus. Answer quality, abstention and serving latency require separate measurements.
 
 ## Report the denominator
 
