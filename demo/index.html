@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CollegeBot · Campus policy search</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap"><strong>CollegeBot</strong><span>Northmere Example University</span></div></header>
+  <main class="wrap">
+    <h1>Campus policy search</h1>
+    <p class="intro">Search six excerpts from fictional university policies. Searches stay in this browser.</p>
+    <section class="panel" aria-label="Search policies">
+      <form id="search">
+        <label for="question">Policy question or keywords</label>
+        <div class="controls">
+          <input id="question" type="search" maxlength="240" required autocomplete="off"
+                 aria-describedby="hint" placeholder="Try switch from credit to audit">
+          <button type="submit" disabled>Search</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+        <p id="hint">Up to 240 characters. Use fictional examples and policy keywords.</p>
+      </form>
+      <div class="examples" aria-label="Precomputed examples">
+        <button class="secondary" data-example="audit-deadline" disabled>Credit-to-audit deadline</button>
+        <button class="secondary" data-example="summer-refund" disabled>Summer tuition refund</button>
+      </div>
+      <noscript>Enable JavaScript to search the sample policies.</noscript>
+    </section>
+    <p id="status" role="status">Loading sample policies…</p>
+    <section id="results" aria-label="Search results"></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "passages": [
+    {
+      "id": "catalog#map-214",
+      "title": "MAP 214 | Mapping the night sky",
+      "text": "MAP 214 meets in Observatory Studio B. Students must complete MAP 110 before enrolling in MAP 214.",
+      "source_revision": "sha256:5fb27a8c207e496aa004699f6ec8348bee4ad6d8b5b4ca419804ce55a4c70095"
+    },
+    {
+      "id": "library#field-kits",
+      "title": "Borrowing a field kit",
+      "text": "The library lends star charts and red-light torches in a single field kit. Each kit is due at the service desk within 48 hours of checkout.",
+      "source_revision": "sha256:f6e99bf1f9bf06e2d8496c01f325a46cecf1d73a191f7910527c29643268b6c9"
+    },
+    {
+      "id": "observatory#open-evenings",
+      "title": "Visiting the observatory",
+      "text": "The observatory opens to visitors on the first Friday of each teaching month. Visitors reserve free places through the campus events desk by noon on the day of the visit.",
+      "source_revision": "sha256:a69c07b9cbd8f906e66ae007350d22ba21d98a6453c5737929d4a465bc1e2cde"
+    },
+    {
+      "id": "observatory#weather-closures",
+      "title": "Weather cancellations",
+      "text": "If the observatory cancels a public evening because of weather, the campus events desk emails registered visitors by 5 p.m. Visitors must make a new reservation for a later evening.",
+      "source_revision": "sha256:a69c07b9cbd8f906e66ae007350d22ba21d98a6453c5737929d4a465bc1e2cde"
+    },
+    {
+      "id": "registrar#audit",
+      "title": "Changing how a class is graded",
+      "text": "Students may switch from credit to audit through the fifth teaching day. The registrar must receive the change form by 4 p.m. campus time.",
+      "source_revision": "sha256:5808d98eda2bfe14d49d7e1868277872e0eb6cc1be9ed29df2e8b392c6d02dfc"
+    },
+    {
+      "id": "registrar#drop",
+      "title": "Dropping a course",
+      "text": "Students may drop a full-term course through the tenth teaching day without a transcript entry. Dropping a course removes the student from the class roster.",
+      "source_revision": "sha256:5808d98eda2bfe14d49d7e1868277872e0eb6cc1be9ed29df2e8b392c6d02dfc"
+    }
+  ],
+  "examples": {
+    "audit-deadline": {
+      "question": "I’m taking a class for credit. How late can I switch to auditing it?",
+      "answer": {
+        "status": "supported",
+        "citations": [
+          {
+            "passage_id": "registrar#audit",
+            "source_revision": "sha256:5808d98eda2bfe14d49d7e1868277872e0eb6cc1be9ed29df2e8b392c6d02dfc",
+            "title": "Changing how a class is graded",
+            "excerpt": "Students may switch from credit to audit through the fifth teaching day. The registrar must receive the change form by 4 p.m. campus time."
+          }
+        ]
+      }
+    },
+    "summer-refund": {
+      "question": "How much tuition will I get back if I leave a summer class?",
+      "answer": {
+        "status": "insufficient_evidence",
+        "citations": []
+      }
+    }
+  }
+}
